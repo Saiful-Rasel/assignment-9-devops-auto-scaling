@@ -1,0 +1,39 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - echo "Installing backend dependencies..."
+      - cd part-d/backend
+      - npm ci
+
+  pre_build:
+    commands:
+      - echo "Validating application JavaScript..."
+      - node --check src/server.js
+      - node --check src/db.js
+
+  build:
+    commands:
+      - echo "Preparing deployment artifact..."
+      - test -f package.json
+      - test -f package-lock.json
+      - test -f appspec.yml
+      - test -f ecosystem.config.js
+      - test -d scripts
+
+artifacts:
+  base-directory: part-d/backend
+  files:
+    - '**/*'
+  discard-paths: no
+
+  # Never package local credentials or installed dependencies.
+  exclude-paths:
+    - '.env'
+    - '.env.*'
+    - 'node_modules/**/*'
+    - 'logs/**/*'
