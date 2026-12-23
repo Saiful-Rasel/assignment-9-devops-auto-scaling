@@ -22,7 +22,11 @@ app.use(bodyParser.json());
 
 // Health check endpoint
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', environment: NODE_ENV });
+  res.json({
+    status: 'ok',
+    version: '2.0.0', // New version for CI/CD deployment verification
+    environment: NODE_ENV
+  });
 });
 
 // API routes
