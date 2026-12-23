@@ -102,6 +102,10 @@ runuser -u ec2-user -- bash -c '
 
   export HOME=/home/ec2-user
 
+  # Run database migrations before starting the application.
+  echo "Running database migrations..."
+  node scripts/migrate.js
+
   pm2 startOrReload ecosystem.config.js --env production --update-env
   pm2 save
 
