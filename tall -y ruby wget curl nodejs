@@ -1,0 +1,80 @@
+{
+    "CommandInvocations": [
+        {
+            "CommandId": "f7d0cd45-fdda-40b8-b0fb-86decbf698d3",
+            "InstanceId": "i-0c5139f3c49af7627",
+            "InstanceName": "ip-10-20-11-174.ap-south-1.compute.internal",
+            "Comment": "Diagnose BMI backend EC2 instances",
+            "DocumentName": "AWS-RunShellScript",
+            "DocumentVersion": "$DEFAULT",
+            "RequestedDateTime": "2026-12-21T18:26:11.528000+06:00",
+            "Status": "Success",
+            "StatusDetails": "Success",
+            "StandardOutputUrl": "",
+            "StandardErrorUrl": "",
+            "CommandPlugins": [
+                {
+                    "Name": "aws:runShellScript",
+                    "Status": "Success",
+                    "StatusDetails": "Success",
+                    "ResponseCode": 0,
+                    "ResponseStartDateTime": "2026-12-21T18:26:11.937000+06:00",
+                    "ResponseFinishDateTime": "2026-12-21T18:26:13.471000+06:00",
+                    "Output": "=== HOSTNAME ===\nip-10-20-11-174.ap-south-1.compute.internal\n=== OS ===\nNAME=\"Amazon Linux\"\nVERSION=\"2023\"\nID=\"amzn\"\nID_LIKE=\"fedora\"\nVERSION_ID=\"2023\"\n=== NODE ===\n/var/lib/amazon/ssm/i-0c5139f3c49af7627/document/orchestration/f7d0cd45-fdda-40b8-b0fb-86decbf698d3/awsrunShellScript/0.awsrunShellScript/_script.sh: line 3: node: command not found\n=== NPM ===\n/var/lib/amazon/ssm/i-0c5139f3c49af7627/document/orchestration/f7d0cd45-fdda-40b8-b0fb-86decbf698d3/awsrunShellScript/0.awsrunShellScript/_script.sh: line 4: npm: command not found\n=== PM2 ===\n/var/lib/amazon/ssm/i-0c5139f3c49af7627/document/orchestration/f7d0cd45-fdda-40b8-b0fb-86decbf698d3/awsrunShellScript/0.awsrunShellScript/_script.sh: line 5: pm2: command not found\n=== PORTS ===\nState  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess                        \nLISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:((\"sshd\",pid=1945,fd=7))\nLISTEN 0      128             [::]:22           [::]:*    users:((\"sshd\",pid=1945,fd=8))\n=== CODEDEPLOY ===\nUnit codedeploy-agent.service could not be found.\n=== SSM ===\n● amazon-ssm-agent.service - amazon-ssm-agent\n     Loaded: loaded (/usr/lib/systemd/system/amazon-ssm-agent.service; enabled; preset: enabled)\n     Active: active (running) since Mon 2026-12-21 12:19:50 UTC; 6min ago\n   Main PID: 1940 (amazon-ssm-agen)\n      Tasks: 28 (limit: 1060)\n     Memory: 70.1M\n        CPU: 614ms\n     CGroup: /system.slice/amazon-ssm-agent.service\n             ├─1940 /usr/bin/amazon-ssm-agent\n             ├─1996 /usr/bin/ssm-agent-worker\n             ├─2286 /usr/bin/ssm-document-worker f7d0cd45-fdda-40b8-b0fb-86decbf698d3\n             └─2294 sh -c /var/lib/amazon/ssm/i-0c5139f3c49af7627/document/orchestration/f7d0cd45-fdda-40b8-b0fb-86decbf698d3/awsrunShellScript/0.awsrunShellScript/_script.sh\n\nDec 21 12:24:52 ip-10-20-11-174.ap-south-1.compute.internal amazon-ssm-agent[1940]: 2026-12-21 12:24:52.9228 INFO [CredentialRefresher] Next credential rotation will be in 24.999347444333335 minutes\nDec 21 12:25:52 ip-10-20-11-174.ap-south-1.compute.internal amazon-ssm-agent[1940]: 2026-12-21 12:25:52.8987 INFO [CredentialRefresher] Next credential rotation will be in 23.999748020183333 minutes\nDec 21 12:26:12 ip-10-20-11-174.ap-south-1.compute.internal sudo[2302]:     root : PWD=/usr/bin ; USER=root ; COMMAND=/usr/sbin/ss -lntp\nDec 21 12:26:12 ip-10-20-11-174.ap-south-1.compute.internal sudo[2302]: pam_unix(sudo:session): sessio\n---Output truncated---",
+                    "StandardOutputUrl": "",
+                    "StandardErrorUrl": "",
+                    "OutputS3Region": "ap-south-1",
+                    "OutputS3BucketName": "",
+                    "OutputS3KeyPrefix": ""
+                }
+            ],
+            "ServiceRole": "",
+            "NotificationConfig": {
+                "NotificationArn": "",
+                "NotificationEvents": [],
+                "NotificationType": ""
+            },
+            "CloudWatchOutputConfig": {
+                "CloudWatchLogGroupName": "",
+                "CloudWatchOutputEnabled": false
+            }
+        },
+        {
+            "CommandId": "f7d0cd45-fdda-40b8-b0fb-86decbf698d3",
+            "InstanceId": "i-020c3bb0b1785a62b",
+            "InstanceName": "ip-10-20-12-204.ap-south-1.compute.internal",
+            "Comment": "Diagnose BMI backend EC2 instances",
+            "DocumentName": "AWS-RunShellScript",
+            "DocumentVersion": "$DEFAULT",
+            "RequestedDateTime": "2026-12-21T18:26:11.522000+06:00",
+            "Status": "Failed",
+            "StatusDetails": "Undeliverable",
+            "StandardOutputUrl": "",
+            "StandardErrorUrl": "",
+            "CommandPlugins": [
+                {
+                    "Name": "aws:runShellScript",
+                    "Status": "Failed",
+                    "StatusDetails": "Undeliverable",
+                    "ResponseCode": -1,
+                    "Output": "",
+                    "StandardOutputUrl": "",
+                    "StandardErrorUrl": "",
+                    "OutputS3Region": "",
+                    "OutputS3BucketName": "",
+                    "OutputS3KeyPrefix": ""
+                }
+            ],
+            "ServiceRole": "",
+            "NotificationConfig": {
+                "NotificationArn": "",
+                "NotificationEvents": [],
+                "NotificationType": ""
+            },
+            "CloudWatchOutputConfig": {
+                "CloudWatchLogGroupName": "",
+                "CloudWatchOutputEnabled": false
+            }
+        }
+    ]
+}

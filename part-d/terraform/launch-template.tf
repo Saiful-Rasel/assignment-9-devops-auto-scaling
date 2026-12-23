@@ -40,35 +40,47 @@ resource "aws_launch_template" "backend" {
     }
   }
 
+
   # Install runtime dependencies and CodeDeploy agent at boot.
   user_data = base64encode(<<-USERDATA
     #!/bin/bash
-    set -euxo pipefail
+    set -Eeuo pipefail
 
+    # Keep all bootstrap output for troubleshooting.
     exec > >(tee -a /var/log/backend-bootstrap.log) 2>&1
 
     echo "Starting backend EC2 bootstrap..."
 
-    # Install required system packages.
-    dnf update -y
-    dnf install -y ruby wget curl nodejs
+    # Do not install curl: Amazon Linux 2023 already provides curl-minimal.
+    # Install Node.js 20 and its matching npm package.
+    dnf install -y wget nodejs20 nodejs20-npm
 
-    # Install PM2 because the application uses ecosystem.config.js.
+    # Verify the required runtime before continuing.
+    node --version
+    npm --version
+
+    # Install PM2 for the backend application.
     npm install --global pm2
+    pm2 --version
 
-    # Install the AWS CodeDeploy agent for this region.
+    # Install the current CodeDeploy agent v2 for this AWS region.
     cd /tmp
-    wget "https://aws-codedeploy-${var.aws_region}.s3.${var.aws_region}.amazonaws.com/latest/install"
-    chmod +x ./install
-    ./install auto
+    wget -O codedeploy-install \
+      "https://aws-codedeploy-${var.aws_region}.s3.${var.aws_region}.amazonaws.com/latestv2/install"
 
-    # Enable CodeDeploy agent on every reboot.
-    systemctl enable codedeploy-agent
-    systemctl start codedeploy-agent
+    chmod +x codedeploy-install
+    ./codedeploy-install auto
 
-    echo "Backend EC2 bootstrap completed."
+    # Start the agent now and enable it after reboot.
+    systemctl enable --now codedeploy-agent
+
+    # Fail bootstrap if the agent is not running.
+    systemctl is-active --quiet codedeploy-agent
+
+    echo "Backend EC2 bootstrap completed successfully."
   USERDATA
   )
+
 
   # Tags automatically applied to launched instances.
   tag_specifications {

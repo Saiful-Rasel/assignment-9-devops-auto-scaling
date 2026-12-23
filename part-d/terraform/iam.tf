@@ -261,6 +261,7 @@ resource "aws_iam_role_policy" "codepipeline" {
         Sid    = "DeployBackend"
         Effect = "Allow"
         Action = [
+          "codedeploy:RegisterApplicationRevision",
           "codedeploy:CreateDeployment",
           "codedeploy:GetApplication",
           "codedeploy:GetApplicationRevision",

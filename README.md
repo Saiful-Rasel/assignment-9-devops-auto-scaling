@@ -161,3 +161,38 @@ Infrastructure should be managed like application code rather than relying entir
 
 ### 5. Application Verification
 ![Application](screenshots/part-c-application.png)
+
+
+
+
+
+
+## Part D: CI/CD Pipeline and Auto Scaling
+
+
+### 1. Application Load Balancer (ALB)
+![Backend ALB](/screenshots/part-d-alb.png)
+
+### 2. Target Group
+![Target Group](/screenshots/part-d-tg.png)
+
+### 3. Backend Auto Scaling Group
+![Backend ASG](/screenshots/part-d-asg.png)
+
+### 4. AWS CodeBuild
+![CodeBuild](/screenshots/part-d-codebuild.png)
+
+### 5. S3 Artifact Bucket
+![S3 Artifact Bucket](/screenshots/part-d-s3.png)
+
+### 6. AWS CodeDeploy
+![CodeDeploy](/screenshots/part-d-codedeploy.png)
+
+### 7. CodeDeploy Deployment Details
+![CodeDeploy Deployment Details](/screenshots/part-d-codedeploy-1.png)
+
+### 8. Zero-Downtime Deployment Verification
+![Zero Downtime Deployment](/screenshots/part-d-zero-downtime.png)
+
+### 9. New EC2 Instance Receives Latest Application Code
+![New EC2 Instance](/screenshots/part-d-new-ec2.png)

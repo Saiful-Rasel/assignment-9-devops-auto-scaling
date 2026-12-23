@@ -31,6 +31,16 @@ resource "aws_ssm_parameter" "database_name" {
   tags = local.common_tags
 }
 
+# Store the Secrets Manager ARN, not the database credentials.
+resource "aws_ssm_parameter" "database_secret_arn" {
+  name        = "/${local.name}/database/secret-arn"
+  description = "RDS-managed database secret ARN for ${local.name}"
+  type        = "String"
+  value       = aws_db_instance.backend.master_user_secret[0].secret_arn
+
+  tags = local.common_tags
+}
+
 # Allow backend EC2 instances to read only this application's DB parameters.
 resource "aws_iam_role_policy" "backend_ssm_parameters" {
   name = "${local.name}-backend-ssm-parameters-policy"
