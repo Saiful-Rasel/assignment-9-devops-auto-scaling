@@ -1,28 +1,46 @@
+const fs = require('node:fs');
 const { Pool } = require('pg');
 
-// PostgreSQL connection pool configuration
+// Use the official AWS RDS CA bundle to verify the database server.
+const RDS_CA_CERT_PATH =
+  process.env.RDS_CA_CERT_PATH ||
+  '/etc/pki/tls/certs/rds-global-bundle.pem';
+
+// Fail fast if the certificate is missing or unreadable.
+const rdsCaCertificate = fs.readFileSync(RDS_CA_CERT_PATH, 'utf8');
+
+// Configure a PostgreSQL connection pool with verified TLS.
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  max: 20, // Maximum number of clients in the pool
-  idleTimeoutMillis: 30000, // Close idle clients after 30 seconds
-  connectionTimeoutMillis: 2000, // Return error after 2 seconds if can't connect
+
+  ssl: {
+    ca: rdsCaCertificate,
+    rejectUnauthorized: true,
+  },
+
+  max: 20,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 5000,
 });
 
-// Handle pool errors - log but do not crash, let requests return 503
-pool.on('error', (err, client) => {
-  console.error('Unexpected error on idle PostgreSQL client:', err.message);
+// Handle unexpected errors from idle connections.
+pool.on('error', (err) => {
+  console.error('Unexpected PostgreSQL pool error:', err.message);
 });
 
-// Test connection on startup - log result but never exit
-pool.query('SELECT NOW()', (err, res) => {
+// Check database connectivity without crashing the application.
+pool.query('SELECT NOW()', (err, result) => {
   if (err) {
-    console.error('⚠️  Database not yet reachable on startup (will retry per-request):', err.message);
+    console.error('Database connection failed:', err.message);
   } else {
-    console.log('✅ Database connected successfully at:', res.rows[0].now);
+    console.log(
+      'Database connected successfully at:',
+      result.rows[0].now
+    );
   }
 });
 
 module.exports = {
   query: (text, params) => pool.query(text, params),
-  pool
+  pool,
 };
